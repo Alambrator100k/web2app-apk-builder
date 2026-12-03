@@ -1,2 +1,28 @@
-# web2app-apk-builder
-APK factory: a GitHub Actions workflow that builds a real installable Android APK from any website URL - companion to web2app-studio.
+# 🏭 Web2App APK Factory
+
+حوّل **أي موقع** إلى ملف APK حقيقي جاهز للتثبيت، من المتصفح مباشرة: بدون تثبيت Android Studio أو أي برامج.
+
+مصنع آلي مبني على GitHub Actions: تضغط زر، تملأ بيانات تطبيقك، وخلال دقائق يصلك ملف APK.
+
+**جزء من مشروع [Web2App Studio](https://alambrator100k.github.io/web2app-studio/)** - نفس مولّد المشاريع، يعمل هنا على سيرفرات GitHub المجانية.
+
+## 🚀 كيف تستخدمه؟
+
+1. افتح تبويب **[Actions](../../actions)** في هذا المستودع.
+2. اختر سير العمل **بناء APK** ثم اضغط **Run workflow**.
+3. املأ الحقول: رابط موقعك، اسم التطبيق، معرّف الحزمة، اللون الرئيسي، والميزات التي تريدها.
+4. اضغط **Run workflow** وانتظر دقائق.
+5. حمّل ملف APK من قسم **Artifacts** في صفحة البناء، أو من صفحة **[Releases](../../releases)**.
+
+## ⚙️ ماذا يحدث خلف الكواليس؟
+
+1. يولّد أيقونات التطبيق بكل المقاسات (ImageMagick).
+2. يولّد مشروع أندرويد كامل (WebView بجافا + Gradle) بنفس محرك Web2App Studio.
+3. يبني المشروع بـ Gradle على أوبونتو وينتج `app-debug.apk`.
+4. يرفع الملف كـ artifact وينشره في Release.
+
+ملف debug APK يصلح للتثبيت المباشر على أي جهاز أندرويد. للنشر على Google Play ستحتاج توقيعه بمفتاحك الخاص.
+
+## 📄 الترخيص
+
+MIT
